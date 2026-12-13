@@ -1,0 +1,6 @@
+{
+  "name": "FOOTBALL VERSE",
+  "description": "Wear Your Football Passion. Curated club, national team, and heritage retro football jersey collections in a portfolio storefront showcase.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

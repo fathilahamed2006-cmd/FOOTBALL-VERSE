@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="FOOTBALL VERSE">
+  <rect width="64" height="64" rx="12" fill="#002717" />
+  <rect x="4" y="4" width="56" height="56" rx="9" fill="none" stroke="#A5D0B7" stroke-opacity="0.45" stroke-width="1.5" />
+  <path
+    d="M15 20h14.5v5.2H20.8v4.5h7.6v5h-7.6V44H15V20zm17.5 0h6.1l4.4 16.5L47.4 20h6L46 44h-6.1l-7.4-24z"
+    fill="#FFFFFF"
+  />
+</svg>

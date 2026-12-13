@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+@theme {
+  --color-accent: #143D2B;
+  --color-success: #15803D;
+  --color-on-success: #FFFFFF;
+  --color-warning: #B45309;
+  --color-on-warning: #FFFFFF;
+
+  --color-light-primary: #002717;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #143D2B;
+  --color-light-on-primary-container: #FFFFFF;
+  --color-light-secondary: #5C5E64;
+  --color-light-on-secondary: #FFFFFF;
+  --color-light-secondary-container: #ECEEEF;
+  --color-light-on-secondary-container: #191C21;
+  --color-light-tertiary: #391516;
+  --color-light-on-tertiary: #FFFFFF;
+  --color-light-tertiary-container: #532A2A;
+  --color-light-on-tertiary-container: #FFFFFF;
+  --color-light-error: #BA1A1A;
+  --color-light-on-error: #FFFFFF;
+  --color-light-error-container: #FFDAD6;
+  --color-light-on-error-container: #93000A;
+
+  --color-light-background: #FAFAFA;
+  --color-light-on-background: #151C27;
+  --color-light-surface: #FAFAFA;
+  --color-light-surface-dim: #EAECEF;
+  --color-light-surface-bright: #FFFFFF;
+  --color-light-surface-container-lowest: #FFFFFF;
+  --color-light-surface-container-low: #F4F5F6;
+  --color-light-surface-container: #ECEEEF;
+  --color-light-surface-container-high: #E4E6E9;
+  --color-light-surface-container-highest: #DCE0E4;
+  --color-light-on-surface: #151C27;
+  --color-light-surface-variant: #E4E6E9;
+  --color-light-on-surface-variant: #414943;
+  --color-light-outline: #717973;
+  --color-light-outline-variant: #D5D9DD;
+  --color-light-inverse-surface: #191C21;
+  --color-light-inverse-on-surface: #F4F5F6;
+  --color-light-inverse-primary: #A5D0B7;
+  --color-light-scrim: #000000;
+
+  --font-display: "Barlow Condensed", sans-serif;
+  --font-headline: "Barlow Condensed", sans-serif;
+  --font-title: "Manrope", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-label: "Inter", sans-serif;
+  --font-mono: "Manrope", sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    background-color: var(--color-light-surface);
+    color: var(--color-light-on-surface);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
