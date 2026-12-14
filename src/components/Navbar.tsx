@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Heart, Menu, Search, ShoppingBag, User, X } from 'lucide-react';
+import { Heart, Menu, Search, ShoppingBag, X } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { Link, useLocation } from 'react-router-dom';
 import { useStore } from '../context/StoreContext';
@@ -13,7 +13,6 @@ export function Navbar() {
   const {
     cartCount,
     wishlistIds,
-    user,
     setCartDrawerOpen,
     setSearchOverlayOpen,
     splashStage,
@@ -134,19 +133,6 @@ export function Navbar() {
             >
               <Heart className="w-[18px] h-[18px]" aria-hidden="true" />
               {wishlistIds.length > 0 && (
-                <span
-                  aria-hidden="true"
-                  className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-light-primary"
-                />
-              )}
-            </Link>
-            <Link
-              to="/account"
-              aria-label={user ? `Account (${user.name})` : 'Sign in or create account'}
-              className="relative inline-flex items-center justify-center w-10 h-10 rounded text-light-on-surface hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors"
-            >
-              <User className="w-[18px] h-[18px]" aria-hidden="true" />
-              {user && (
                 <span
                   aria-hidden="true"
                   className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-light-primary"

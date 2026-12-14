@@ -146,12 +146,6 @@ export function Layout({ children }: { children: ReactNode }) {
             >
               Shopping Bag &amp; Coupons
             </Link>
-            <Link
-              to="/account"
-              className="font-body text-[12px] text-light-on-surface-variant hover:text-light-primary text-left"
-            >
-              Account &amp; Demo Orders
-            </Link>
           </div>
         </div>
         <div className="max-w-7xl mx-auto pt-6 flex items-center justify-between">
