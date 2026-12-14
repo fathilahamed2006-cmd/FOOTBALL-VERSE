@@ -1,5 +1,6 @@
+import { useRef } from 'react';
 import { Heart } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useStore } from '../context/StoreContext';
 import type { JerseySize, Product } from '../types';
 import {
@@ -18,7 +19,10 @@ interface ProductCardProps {
 const CARD_SIZES: JerseySize[] = ['S', 'M', 'L', 'XL'];
 
 export function ProductCard({ product }: ProductCardProps) {
-  const { wishlistIds, toggleWishlist, getSelectedSize, setSelectedSize, addToBag } = useStore();
+  const { wishlistIds, toggleWishlist, getSelectedSize, setSelectedSize, addToBag, buyNow } =
+    useStore();
+  const navigate = useNavigate();
+  const isBuyingRef = useRef(false);
   const isWishlisted = wishlistIds.includes(product.id);
 
   const explicitSize = getSelectedSize(product.id);
@@ -29,6 +33,18 @@ export function ProductCard({ product }: ProductCardProps) {
 
   const variantPrice = getVariantPrice(product, selectedSize);
   const originalPrice = getVariantOriginalPrice(product, selectedSize);
+  const canPurchase = isSizeAvailable(product, selectedSize);
+
+  const handleBuyNow = () => {
+    if (isBuyingRef.current) return;
+    isBuyingRef.current = true;
+    const ok = buyNow(product, canPurchase ? selectedSize : null);
+    if (ok) {
+      navigate('/checkout');
+    } else {
+      isBuyingRef.current = false;
+    }
+  };
 
   const badgeStyle =
     product.badge?.variant === 'error'
@@ -99,20 +115,15 @@ export function ProductCard({ product }: ProductCardProps) {
             <span className="md:hidden">{product.shortName}</span>
           </Link>
         </h3>
-        <div className="flex items-baseline justify-between gap-2 mt-auto pt-1">
-          <div className="flex items-baseline gap-1.5">
-            <span className="font-mono text-[13px] md:text-[14px] leading-[18px] tracking-[0.1px] font-semibold text-light-on-surface tabular-nums">
-              {formatINR(variantPrice)}
-            </span>
-            {originalPrice && (
-              <span className="font-mono text-[12px] leading-[18px] tracking-[0.1px] font-medium text-light-on-surface-variant line-through tabular-nums">
-                {formatINR(originalPrice)}
-              </span>
-            )}
-          </div>
-          <span className="font-label text-[11px] font-medium text-light-on-surface-variant">
-            Size {selectedSize}
+        <div className="flex items-baseline gap-1.5 mt-auto pt-1">
+          <span className="font-mono text-[13px] md:text-[14px] leading-[18px] tracking-[0.1px] font-semibold text-light-on-surface tabular-nums">
+            {formatINR(variantPrice)}
           </span>
+          {originalPrice && (
+            <span className="font-mono text-[12px] leading-[18px] tracking-[0.1px] font-medium text-light-on-surface-variant line-through tabular-nums">
+              {formatINR(originalPrice)}
+            </span>
+          )}
         </div>
       </div>
 
@@ -142,18 +153,28 @@ export function ProductCard({ product }: ProductCardProps) {
             );
           })}
         </div>
-        <button
-          type="button"
-          disabled={!isSizeAvailable(product, selectedSize)}
-          onClick={() => addToBag(product, selectedSize)}
-          className="w-full py-2 md:py-2.5 bg-light-surface-container-low hover:bg-light-primary hover:text-light-on-primary text-light-on-surface border border-light-outline-variant rounded transition-colors duration-150 whitespace-nowrap disabled:opacity-45 disabled:cursor-not-allowed"
-        >
-          <span className="font-label text-[12px] leading-[16px] tracking-[0.3px] font-semibold">
-            {isSizeAvailable(product, selectedSize)
-              ? `+ Add to Bag · ${selectedSize}`
-              : 'Out of Stock'}
-          </span>
-        </button>
+        <div className="grid grid-cols-2 gap-1.5">
+          <button
+            type="button"
+            disabled={!canPurchase}
+            onClick={() => addToBag(product, selectedSize)}
+            className="w-full py-2 md:py-2.5 bg-light-surface-container-low hover:bg-light-surface-container text-light-on-surface border border-light-outline-variant hover:border-light-primary rounded transition-colors duration-150 whitespace-nowrap disabled:opacity-45 disabled:cursor-not-allowed"
+          >
+            <span className="font-label text-[12px] leading-[16px] tracking-[0.2px] font-semibold">
+              {canPurchase ? 'Add' : 'Out of Stock'}
+            </span>
+          </button>
+          <button
+            type="button"
+            disabled={!canPurchase}
+            onClick={handleBuyNow}
+            className="w-full py-2 md:py-2.5 bg-light-primary hover:bg-light-primary-container text-light-on-primary rounded transition-colors duration-150 whitespace-nowrap disabled:opacity-45 disabled:cursor-not-allowed"
+          >
+            <span className="font-label text-[12px] leading-[16px] tracking-[0.2px] font-semibold">
+              Buy Now
+            </span>
+          </button>
+        </div>
       </footer>
     </article>
   );

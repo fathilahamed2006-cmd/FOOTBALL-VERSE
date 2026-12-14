@@ -313,7 +313,7 @@ export function HeroCarousel() {
                   >
                     <span className="w-6 h-0.5 bg-light-primary" aria-hidden="true" />
                     <span className="font-label text-[12px] leading-[16px] tracking-[0.3px] font-semibold text-light-primary uppercase">
-                      {activeSlide.indexLabel}
+                      {activeSlide.player}
                     </span>
                   </motion.div>
 
@@ -455,7 +455,7 @@ export function HeroCarousel() {
               delay: canReveal && isInitialEntrance && !prefersReducedMotion ? 0.56 : 0,
               ease: textEase,
             }}
-            className="flex items-center justify-between pt-5 mt-5 border-t border-light-outline-variant"
+            className="flex items-center justify-center pt-5 mt-5 border-t border-light-outline-variant"
           >
             <div className="flex items-center gap-2" role="tablist" aria-label="Choose a hero slide">
               {HERO_SLIDES.map((slide, idx) => {
@@ -467,7 +467,7 @@ export function HeroCarousel() {
                     type="button"
                     role="tab"
                     aria-selected={active}
-                    aria-label={`Slide ${idx + 1}: ${slide.player}`}
+                    aria-label={slide.player}
                     onClick={() => navigateToSlide(idx)}
                     className="py-2 px-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-sm"
                   >
@@ -484,9 +484,6 @@ export function HeroCarousel() {
                 );
               })}
             </div>
-            <span className="font-mono text-[12px] text-light-on-surface-variant tabular-nums">
-              0{current + 1} / 0{total}
-            </span>
           </motion.div>
         </div>
       </div>
@@ -609,27 +606,10 @@ export function HeroCarousel() {
                   delay: canReveal ? headlineDelay : 0,
                   ease: textEase,
                 }}
-                className="font-headline text-[36px] min-[390px]:text-[40px] leading-[38px] min-[390px]:leading-[42px] tracking-[-0.4px] font-bold text-light-inverse-on-surface text-balance uppercase"
+                className="font-headline text-[34px] min-[390px]:text-[38px] leading-[36px] min-[390px]:leading-[40px] tracking-[-0.4px] font-bold text-light-inverse-on-surface text-balance uppercase"
               >
                 {activeSlide.headline}
               </motion.h1>
-
-              <motion.p
-                initial={
-                  prefersReducedMotion || (hasPlayedEntrance && current === 0)
-                    ? false
-                    : { opacity: 0, y: 10 }
-                }
-                animate={canReveal ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
-                transition={{
-                  duration: prefersReducedMotion ? 0 : 0.44 * textDurationFactor,
-                  delay: canReveal ? descDelay : 0,
-                  ease: textEase,
-                }}
-                className="font-body text-[13px] min-[390px]:text-[14px] leading-[19px] min-[390px]:leading-[20px] text-light-inverse-on-surface/90 text-pretty max-w-prose"
-              >
-                {activeSlide.description}
-              </motion.p>
 
               <motion.div
                 initial={
@@ -640,7 +620,7 @@ export function HeroCarousel() {
                 animate={canReveal ? { opacity: 1, y: 0 } : { opacity: 0, y: 8 }}
                 transition={{
                   duration: prefersReducedMotion ? 0 : 0.42 * textDurationFactor,
-                  delay: canReveal ? ctaDelay : 0,
+                  delay: canReveal ? descDelay : 0,
                   ease: textEase,
                 }}
                 className="flex items-center gap-2 pt-1"
@@ -680,7 +660,7 @@ export function HeroCarousel() {
                 type="button"
                 role="tab"
                 aria-selected={active}
-                aria-label={`Slide ${idx + 1}: ${slide.player}`}
+                aria-label={slide.player}
                 onClick={() => navigateToSlide(idx)}
                 className="py-2.5 px-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-inverse-primary rounded-sm"
               >

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { markSplashSeenInSession, useStore } from '../context/StoreContext';
+import { useStore } from '../context/StoreContext';
 
 const SPLASH_DISPLAY_DURATION_MS = 2550;
 const SPLASH_EXIT_DURATION_MS = 450;
@@ -19,16 +19,12 @@ export function SplashScreen() {
   const finishSplash = useCallback(() => {
     if (completedRef.current) return;
     completedRef.current = true;
-    markSplashSeenInSession();
     setSplashStage('complete');
     markEntrancePlayed();
   }, [setSplashStage, markEntrancePlayed]);
 
   useEffect(() => {
     if (!active) return;
-
-    // Record session view immediately after initial render so refreshes in the same tab skip the splash
-    markSplashSeenInSession();
 
     if (visibleAtRef.current === null) {
       visibleAtRef.current = performance.now();

@@ -1,10 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Heart, RefreshCw, Ruler, ShieldCheck, ShoppingBag, Truck } from 'lucide-react';
+import { Heart, Ruler, ShoppingBag } from 'lucide-react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { ProductCard } from '../components/ProductCard';
+import { HorizontalProductRail } from '../components/HorizontalProductRail';
 import { SafeImage } from '../components/SafeImage';
 import { useStore } from '../context/StoreContext';
-import { FREE_SHIPPING_THRESHOLD, PRODUCTS } from '../data/catalog';
+import { PRODUCTS } from '../data/catalog';
 import { ALL_JERSEY_SIZES, type JerseySize } from '../types';
 import {
   formatINR,
@@ -24,6 +24,7 @@ export function ProductDetailPage() {
     getSelectedSize,
     setSelectedSize,
     addToBag,
+    buyNow,
     setSizeGuideOpen,
     setCartDrawerOpen,
   } = useStore();
@@ -32,19 +33,17 @@ export function ProductDetailPage() {
 
   const [activeGalleryIdx, setActiveGalleryIdx] = useState(0);
   const [qty, setQty] = useState(1);
-  const [customName, setCustomName] = useState('');
-  const [customNumber, setCustomNumber] = useState('');
   const [justAdded, setJustAdded] = useState(false);
   const [sizeError, setSizeError] = useState(false);
   const sizeSectionRef = useRef<HTMLDivElement>(null);
+  const isBuyingRef = useRef(false);
 
   useEffect(() => {
     setActiveGalleryIdx(0);
     setQty(1);
-    setCustomName('');
-    setCustomNumber('');
     setJustAdded(false);
     setSizeError(false);
+    isBuyingRef.current = false;
   }, [slug]);
 
   const relatedProducts = useMemo(() => {
@@ -54,7 +53,7 @@ export function ProductDetailPage() {
         p.id !== product.id &&
         (p.clubSlug === product.clubSlug || p.jerseyVersion === product.jerseyVersion),
     );
-    return sameClubOrCat.slice(0, 4);
+    return sameClubOrCat.slice(0, 8);
   }, [product]);
 
   if (!product) {
@@ -122,12 +121,28 @@ export function ProductDetailPage() {
       sizeSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
       return;
     }
-    const cleanName = customName.trim().toUpperCase().slice(0, 12) || undefined;
-    const cleanNum = customNumber.replace(/\D/g, '').slice(0, 2) || undefined;
-    const added = addToBag(product, selectedSize, qty, cleanName, cleanNum);
+    const added = addToBag(product, selectedSize, qty);
     if (added) {
       setSizeError(false);
       setJustAdded(true);
+    }
+  };
+
+  const handleBuyNow = () => {
+    if (isBuyingRef.current) return;
+    if (!selectedSize) {
+      setSizeError(true);
+      sizeSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      buyNow(product, null, qty);
+      return;
+    }
+    isBuyingRef.current = true;
+    const ok = buyNow(product, selectedSize, qty);
+    if (ok) {
+      setSizeError(false);
+      navigate('/checkout');
+    } else {
+      isBuyingRef.current = false;
     }
   };
 
@@ -261,11 +276,6 @@ export function ProductDetailPage() {
                   </>
                 )}
               </div>
-              <p className="font-body text-[12px] text-light-on-surface-variant">
-                {selectedSize
-                  ? `Showing exact price for Size ${selectedSize} · Free shipping demo threshold over ${formatINR(FREE_SHIPPING_THRESHOLD)}`
-                  : `Size-based pricing · Select an available size below to confirm your exact price`}
-              </p>
             </div>
 
             <p className="font-body text-[14px] leading-[21px] text-light-on-surface text-pretty border-t border-light-outline-variant pt-4">
@@ -338,76 +348,13 @@ export function ProductDetailPage() {
 
               {sizeError && (
                 <p role="alert" className="font-label text-[12px] font-semibold text-light-error">
-                  Please select an available size before adding this kit to your bag.
+                  Please select an available size before continuing.
                 </p>
               )}
             </div>
 
-            {/* Optional Name & Number Personalization */}
-            <div className="bg-light-surface-container-low border border-light-outline-variant rounded p-3.5 flex flex-col gap-2.5">
-              <div className="flex items-center justify-between">
-                <span className="font-label text-[12px] font-semibold text-light-on-surface uppercase tracking-wider">
-                  Matchday Personalization (Optional)
-                </span>
-                <span className="font-mono text-[11px] text-light-primary font-semibold">
-                  Complimentary
-                </span>
-              </div>
-              <div className="grid grid-cols-3 gap-2">
-                <label className="col-span-2">
-                  <span className="sr-only">Custom back name</span>
-                  <input
-                    type="text"
-                    maxLength={12}
-                    value={customName}
-                    onChange={(e) => setCustomName(e.target.value.toUpperCase())}
-                    placeholder="NAME (E.G. BELLINGHAM)"
-                    className="w-full px-3 py-2 bg-light-surface-container-lowest border border-light-outline-variant rounded text-[12px] uppercase font-mono text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:outline-none"
-                  />
-                </label>
-                <label className="col-span-1">
-                  <span className="sr-only">Custom jersey number</span>
-                  <input
-                    type="text"
-                    inputMode="numeric"
-                    maxLength={2}
-                    value={customNumber}
-                    onChange={(e) => setCustomNumber(e.target.value.replace(/\D/g, ''))}
-                    placeholder="NO. (10)"
-                    className="w-full px-3 py-2 bg-light-surface-container-lowest border border-light-outline-variant rounded text-[12px] font-mono text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:outline-none"
-                  />
-                </label>
-              </div>
-            </div>
-
-            {/* Purchase Summary */}
-            <div className="bg-light-surface-container-low border border-light-outline-variant rounded p-3.5 flex flex-col gap-1.5 text-[12px]">
-              <div className="flex items-center justify-between">
-                <span className="text-light-on-surface-variant">Edition</span>
-                <span className="font-label font-semibold text-light-on-surface">
-                  {product.jerseyVersion}
-                </span>
-              </div>
-              <div className="flex items-center justify-between">
-                <span className="text-light-on-surface-variant">Selected Size</span>
-                <span className="font-label font-semibold text-light-on-surface">
-                  {selectedSize ? `Size ${selectedSize}` : 'Please choose a size'}
-                </span>
-              </div>
-              <div className="flex items-center justify-between border-t border-light-outline-variant pt-1.5 mt-0.5">
-                <span className="font-label font-semibold text-light-on-surface">
-                  {selectedSize ? `Subtotal (${qty} × ${formatINR(activeUnitPrice!)})` : 'Price Range'}
-                </span>
-                <span className="font-mono text-[14px] font-bold text-light-primary tabular-nums">
-                  {activeUnitPrice !== null
-                    ? formatINR(activeUnitPrice * qty)
-                    : formatPriceRange(product)}
-                </span>
-              </div>
-            </div>
-
             {/* Quantity & Primary Actions */}
-            <div className="flex flex-col gap-2.5">
+            <div className="flex flex-col gap-2.5 border-t border-light-outline-variant pt-4">
               <div className="flex items-stretch gap-2">
                 <div
                   className="inline-flex items-center border border-light-outline-variant bg-light-surface-container-lowest rounded shrink-0"
@@ -437,14 +384,18 @@ export function ProductDetailPage() {
                 <button
                   type="button"
                   onClick={handleAddToBag}
-                  className="flex-1 h-11 bg-light-primary text-light-on-primary rounded hover:bg-light-primary-container transition-colors font-label text-[13px] md:text-[14px] font-semibold inline-flex items-center justify-center gap-2 px-3"
+                  className="flex-1 h-11 bg-light-surface-container-low hover:bg-light-surface-container text-light-on-surface border border-light-outline-variant hover:border-light-primary rounded transition-colors font-label text-[13px] md:text-[14px] font-semibold inline-flex items-center justify-center gap-2 px-3"
                 >
                   <ShoppingBag className="w-4 h-4 shrink-0" aria-hidden="true" />
-                  <span className="truncate">
-                    {selectedSize && activeUnitPrice !== null
-                      ? `Add Size ${selectedSize} · ${formatINR(activeUnitPrice * qty)}`
-                      : 'Select Size to Add'}
-                  </span>
+                  <span>Add</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={handleBuyNow}
+                  className="flex-1 h-11 bg-light-primary text-light-on-primary rounded hover:bg-light-primary-container transition-colors font-label text-[13px] md:text-[14px] font-semibold inline-flex items-center justify-center px-3"
+                >
+                  Buy Now
                 </button>
 
                 <button
@@ -485,43 +436,6 @@ export function ProductDetailPage() {
                 </div>
               )}
             </div>
-
-            {/* Technical Specifications & Guarantees */}
-            <div className="border-t border-light-outline-variant pt-4 flex flex-col gap-3">
-              <div className="flex items-start gap-2.5">
-                <ShieldCheck className="w-4 h-4 text-light-primary shrink-0 mt-0.5" aria-hidden="true" />
-                <div>
-                  <p className="font-label text-[12px] font-semibold text-light-on-surface">
-                    Fabric &amp; Construction
-                  </p>
-                  <p className="font-body text-[12px] text-light-on-surface-variant">
-                    {product.fabric}
-                  </p>
-                </div>
-              </div>
-              <div className="flex items-start gap-2.5">
-                <Truck className="w-4 h-4 text-light-primary shrink-0 mt-0.5" aria-hidden="true" />
-                <div>
-                  <p className="font-label text-[12px] font-semibold text-light-on-surface">
-                    Demo Dispatch Preview
-                  </p>
-                  <p className="font-body text-[12px] text-light-on-surface-variant">
-                    Simulated shipping fee is waived automatically over {formatINR(FREE_SHIPPING_THRESHOLD)}.
-                  </p>
-                </div>
-              </div>
-              <div className="flex items-start gap-2.5">
-                <RefreshCw className="w-4 h-4 text-light-primary shrink-0 mt-0.5" aria-hidden="true" />
-                <div>
-                  <p className="font-label text-[12px] font-semibold text-light-on-surface">
-                    Size &amp; Fit Guidance
-                  </p>
-                  <p className="font-body text-[12px] text-light-on-surface-variant">
-                    Switch sizes anytime in your bag before placing a demo order.
-                  </p>
-                </div>
-              </div>
-            </div>
           </div>
         </div>
 
@@ -539,32 +453,40 @@ export function ProductDetailPage() {
                 View All Kits
               </Link>
             </div>
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-6 items-stretch">
-              {relatedProducts.map((rel) => (
-                <ProductCard key={rel.id} product={rel} />
-              ))}
-            </div>
+            <HorizontalProductRail
+              products={relatedProducts}
+              ariaLabel="Related Jerseys"
+            />
           </section>
         )}
       </div>
 
       {/* Sticky Mobile Purchase Bar */}
-      <div className="md:hidden fixed bottom-16 inset-x-0 z-30 bg-light-surface-container-lowest border-t border-light-outline-variant px-4 py-2.5 flex items-center justify-between gap-3">
+      <div className="md:hidden fixed bottom-0 inset-x-0 z-30 bg-light-surface-container-lowest border-t border-light-outline-variant px-4 py-2.5 flex items-center justify-between gap-2.5">
         <div className="min-w-0">
           <p className="font-title text-[13px] font-semibold text-light-on-surface truncate">
-            {product.shortName} {selectedSize ? `(Size ${selectedSize})` : '(Choose Size)'}
+            {product.shortName}
           </p>
           <p className="font-mono text-[13px] font-bold text-light-primary tabular-nums">
             {activeUnitPrice !== null ? formatINR(activeUnitPrice * qty) : formatPriceRange(product)}
           </p>
         </div>
-        <button
-          type="button"
-          onClick={handleAddToBag}
-          className="px-5 py-2.5 bg-light-primary text-light-on-primary rounded font-label text-[13px] font-semibold whitespace-nowrap shrink-0"
-        >
-          {selectedSize ? `+ Add · ${selectedSize}` : 'Select Size'}
-        </button>
+        <div className="flex items-center gap-1.5 shrink-0">
+          <button
+            type="button"
+            onClick={handleAddToBag}
+            className="px-4 py-2.5 bg-light-surface-container-low border border-light-outline-variant text-light-on-surface rounded font-label text-[12px] font-semibold whitespace-nowrap"
+          >
+            Add
+          </button>
+          <button
+            type="button"
+            onClick={handleBuyNow}
+            className="px-4 py-2.5 bg-light-primary text-light-on-primary rounded font-label text-[12px] font-semibold whitespace-nowrap"
+          >
+            Buy Now
+          </button>
+        </div>
       </div>
     </main>
   );

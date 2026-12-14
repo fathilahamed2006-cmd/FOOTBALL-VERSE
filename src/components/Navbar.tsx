@@ -1,8 +1,13 @@
 import { useEffect, useState } from 'react';
 import { Heart, Menu, Search, ShoppingBag, User, X } from 'lucide-react';
-import { motion, useReducedMotion } from 'motion/react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { Link, useLocation } from 'react-router-dom';
 import { useStore } from '../context/StoreContext';
+
+const MENU_ITEMS = [
+  { label: 'Home', to: '/' },
+  { label: 'All Jersey', to: '/shop' },
+] as const;
 
 export function Navbar() {
   const {
@@ -14,7 +19,7 @@ export function Navbar() {
     splashStage,
     hasPlayedEntrance,
   } = useStore();
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
   const location = useLocation();
   const prefersReducedMotion = useReducedMotion();
 
@@ -27,8 +32,19 @@ export function Navbar() {
   };
 
   useEffect(() => {
-    setMobileMenuOpen(false);
+    setMenuOpen(false);
   }, [location.pathname]);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setMenuOpen(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [menuOpen]);
 
   const isActive = (path: string) => location.pathname === path;
 
@@ -56,78 +72,57 @@ export function Navbar() {
 
       {/* Sticky Header */}
       <header className="sticky top-0 z-40 bg-light-surface-container-lowest border-b border-light-outline-variant px-4 md:px-6 lg:px-12 h-14 md:h-20 flex items-center">
-        {/* Desktop & Tablet Header */}
         <motion.div
           initial={animateEntrance ? { opacity: 0, y: 8 } : false}
           animate={canReveal ? { opacity: 1, y: 0 } : { opacity: 0, y: 8 }}
           transition={headerTransition}
-          className="hidden md:flex max-w-7xl w-full mx-auto items-center justify-between gap-4 lg:gap-8"
+          className="max-w-7xl w-full mx-auto flex items-center justify-between gap-3 md:gap-8"
         >
-          <Link
-            to="/"
-            className="font-headline text-[20px] lg:text-[22px] leading-[26px] tracking-[-0.1px] text-light-on-surface uppercase font-bold shrink-0 whitespace-nowrap"
-          >
-            Football Verse
-          </Link>
+          <div className="flex items-center gap-2 md:gap-3">
+            <button
+              type="button"
+              aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-expanded={menuOpen}
+              aria-controls="site-navigation-menu"
+              onClick={() => setMenuOpen((prev) => !prev)}
+              className="inline-flex items-center justify-center w-10 h-10 rounded text-light-on-surface hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors"
+            >
+              {menuOpen ? (
+                <X className="w-5 h-5" aria-hidden="true" />
+              ) : (
+                <Menu className="w-5 h-5" aria-hidden="true" />
+              )}
+            </button>
+            <Link
+              to="/"
+              onClick={() => setMenuOpen(false)}
+              className="font-headline text-[17px] md:text-[22px] leading-[22px] md:leading-[26px] tracking-tight md:tracking-[-0.1px] text-light-on-surface uppercase font-bold shrink-0 whitespace-nowrap"
+            >
+              Football Verse
+            </Link>
+          </div>
 
-          <nav aria-label="Primary Desktop Navigation" className="flex items-center gap-3.5 lg:gap-6">
-            <Link
-              to="/shop"
-              className={`font-label text-[13px] lg:text-[14px] leading-[18px] tracking-[0.2px] font-semibold transition-colors whitespace-nowrap shrink-0 ${
-                isActive('/shop')
-                  ? 'text-light-primary underline underline-offset-4'
-                  : 'text-light-on-surface hover:text-light-primary'
-              }`}
-            >
-              Shop All
-            </Link>
-            <Link
-              to="/collections/club-kits"
-              className={`font-label text-[13px] lg:text-[14px] leading-[18px] tracking-[0.2px] font-semibold transition-colors whitespace-nowrap shrink-0 ${
-                isActive('/collections/club-kits')
-                  ? 'text-light-primary underline underline-offset-4'
-                  : 'text-light-on-surface hover:text-light-primary'
-              }`}
-            >
-              Club Kits
-            </Link>
-            <Link
-              to="/collections/national-teams"
-              className={`font-label text-[13px] lg:text-[14px] leading-[18px] tracking-[0.2px] font-semibold transition-colors whitespace-nowrap shrink-0 ${
-                isActive('/collections/national-teams')
-                  ? 'text-light-primary underline underline-offset-4'
-                  : 'text-light-on-surface hover:text-light-primary'
-              }`}
-            >
-              National Teams
-            </Link>
-            <Link
-              to="/collections/retro-classics"
-              className={`font-label text-[13px] lg:text-[14px] leading-[18px] tracking-[0.2px] font-semibold transition-colors whitespace-nowrap shrink-0 ${
-                isActive('/collections/retro-classics')
-                  ? 'text-light-primary underline underline-offset-4'
-                  : 'text-light-on-surface hover:text-light-primary'
-              }`}
-            >
-              Retro Classics
-            </Link>
-            <Link
-              to="/collections/limited-edition"
-              className={`font-label text-[13px] lg:text-[14px] leading-[18px] tracking-[0.2px] font-semibold transition-colors whitespace-nowrap shrink-0 ${
-                isActive('/collections/limited-edition')
-                  ? 'text-light-primary underline underline-offset-4'
-                  : 'text-light-on-surface hover:text-light-primary'
-              }`}
-            >
-              Limited Edition
-            </Link>
+          <nav aria-label="Primary Navigation" className="hidden md:flex items-center gap-8">
+            {MENU_ITEMS.map((item) => (
+              <Link
+                key={item.to}
+                to={item.to}
+                className={`font-label text-[14px] leading-[18px] tracking-[0.2px] font-semibold transition-colors whitespace-nowrap shrink-0 ${
+                  isActive(item.to)
+                    ? 'text-light-primary underline underline-offset-4'
+                    : 'text-light-on-surface hover:text-light-primary'
+                }`}
+              >
+                {item.label}
+              </Link>
+            ))}
           </nav>
 
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-1 md:gap-2 shrink-0">
             <button
               type="button"
               onClick={() => setSearchOverlayOpen(true)}
-              aria-label="Search catalog"
+              aria-label="Search jerseys"
               className="inline-flex items-center justify-center w-10 h-10 rounded text-light-on-surface hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors"
             >
               <Search className="w-[18px] h-[18px]" aria-hidden="true" />
@@ -135,7 +130,7 @@ export function Navbar() {
             <Link
               to="/wishlist"
               aria-label={`Saved kits (${wishlistIds.length})`}
-              className="relative inline-flex items-center justify-center w-10 h-10 rounded text-light-on-surface hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors"
+              className="hidden md:inline-flex relative items-center justify-center w-10 h-10 rounded text-light-on-surface hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors"
             >
               <Heart className="w-[18px] h-[18px]" aria-hidden="true" />
               {wishlistIds.length > 0 && (
@@ -162,76 +157,12 @@ export function Navbar() {
               type="button"
               onClick={() => setCartDrawerOpen(true)}
               aria-label={`Shopping Cart with ${cartCount} ${cartCount === 1 ? 'item' : 'items'}`}
-              className="relative inline-flex items-center justify-center w-10 h-10 rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface hover:border-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors"
+              className="relative inline-flex items-center justify-center w-10 h-10 rounded md:bg-light-surface-container-low md:border md:border-light-outline-variant text-light-on-surface hover:border-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors"
             >
               <ShoppingBag className="w-[18px] h-[18px]" aria-hidden="true" />
               <span
                 aria-hidden="true"
-                className="absolute -top-1.5 -right-1.5 inline-flex items-center justify-center min-w-5 h-5 px-1 rounded-full bg-light-primary text-light-on-primary tabular-nums font-label text-[11px] leading-[14px] font-medium"
-              >
-                {cartCount}
-              </span>
-            </button>
-          </div>
-        </motion.div>
-
-        {/* Mobile Header */}
-        <motion.div
-          initial={animateEntrance ? { opacity: 0, y: 8 } : false}
-          animate={canReveal ? { opacity: 1, y: 0 } : { opacity: 0, y: 8 }}
-          transition={headerTransition}
-          className="flex md:hidden w-full items-center justify-between"
-        >
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-              aria-expanded={mobileMenuOpen}
-              aria-controls="mobile-drawer"
-              onClick={() => setMobileMenuOpen((prev) => !prev)}
-              className="inline-flex items-center justify-center w-10 h-10 rounded text-light-on-surface hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors"
-            >
-              {mobileMenuOpen ? (
-                <X className="w-5 h-5" aria-hidden="true" />
-              ) : (
-                <Menu className="w-5 h-5" aria-hidden="true" />
-              )}
-            </button>
-            <Link
-              to="/"
-              onClick={() => setMobileMenuOpen(false)}
-              className="font-headline text-[16px] leading-[22px] text-light-on-surface tracking-tight uppercase font-bold whitespace-nowrap"
-            >
-              Football Verse
-            </Link>
-          </div>
-
-          <div className="flex items-center gap-1">
-            <button
-              type="button"
-              onClick={() => setSearchOverlayOpen(true)}
-              aria-label="Search kits"
-              className="inline-flex items-center justify-center w-10 h-10 rounded text-light-on-surface hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors"
-            >
-              <Search className="w-[18px] h-[18px]" aria-hidden="true" />
-            </button>
-            <Link
-              to="/account"
-              aria-label="Account"
-              className="inline-flex items-center justify-center w-10 h-10 rounded text-light-on-surface hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors"
-            >
-              <User className="w-[18px] h-[18px]" aria-hidden="true" />
-            </Link>
-            <button
-              type="button"
-              onClick={() => setCartDrawerOpen(true)}
-              aria-label={`Shopping Cart with ${cartCount} ${cartCount === 1 ? 'item' : 'items'}`}
-              className="relative inline-flex items-center justify-center w-10 h-10 rounded text-light-on-surface hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors"
-            >
-              <ShoppingBag className="w-[18px] h-[18px]" aria-hidden="true" />
-              <span
-                aria-hidden="true"
-                className="absolute top-1 right-1 inline-flex items-center justify-center min-w-4 h-4 px-1 rounded-full bg-light-primary text-light-on-primary tabular-nums font-label text-[10px] leading-[14px] font-medium"
+                className="absolute top-1 right-1 md:-top-1.5 md:-right-1.5 inline-flex items-center justify-center min-w-4 md:min-w-5 h-4 md:h-5 px-1 rounded-full bg-light-primary text-light-on-primary tabular-nums font-label text-[10px] md:text-[11px] leading-[14px] font-medium"
               >
                 {cartCount}
               </span>
@@ -240,50 +171,65 @@ export function Navbar() {
         </motion.div>
       </header>
 
-      {/* Mobile Slide-Down Navigation Drawer */}
-      {mobileMenuOpen && (
-        <nav
-          id="mobile-drawer"
-          aria-label="Primary Mobile Navigation"
-          className="md:hidden bg-light-surface-container-lowest border-b border-light-outline-variant px-4 py-4 flex flex-col gap-2"
-        >
-          <Link
-            to="/shop"
-            onClick={() => setMobileMenuOpen(false)}
-            className="py-2.5 font-title text-[14px] font-medium text-light-on-surface border-b border-light-outline-variant"
-          >
-            Shop All 2025/26 Jerseys
-          </Link>
-          <Link
-            to="/collections/club-kits"
-            onClick={() => setMobileMenuOpen(false)}
-            className="py-2.5 font-title text-[14px] font-medium text-light-on-surface border-b border-light-outline-variant"
-          >
-            Club Jerseys
-          </Link>
-          <Link
-            to="/collections/national-teams"
-            onClick={() => setMobileMenuOpen(false)}
-            className="py-2.5 font-title text-[14px] font-medium text-light-on-surface border-b border-light-outline-variant"
-          >
-            National Teams
-          </Link>
-          <Link
-            to="/collections/retro-classics"
-            onClick={() => setMobileMenuOpen(false)}
-            className="py-2.5 font-title text-[14px] font-medium text-light-on-surface border-b border-light-outline-variant"
-          >
-            Retro Classics
-          </Link>
-          <Link
-            to="/collections/limited-edition"
-            onClick={() => setMobileMenuOpen(false)}
-            className="py-2.5 font-title text-[14px] font-medium text-light-on-surface"
-          >
-            Limited Edition Drops
-          </Link>
-        </nav>
-      )}
+      {/* Slide-Over Navigation Menu (Mobile, Tablet & Desktop) */}
+      <AnimatePresence>
+        {menuOpen && (
+          <div className="fixed inset-0 z-50">
+            <motion.button
+              type="button"
+              aria-label="Close navigation menu"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: prefersReducedMotion ? 0 : 0.2 }}
+              onClick={() => setMenuOpen(false)}
+              className="absolute inset-0 bg-light-scrim/45"
+            />
+            <motion.nav
+              id="site-navigation-menu"
+              aria-label="Site Navigation Menu"
+              initial={prefersReducedMotion ? { opacity: 0 } : { x: '-100%' }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={prefersReducedMotion ? { opacity: 0 } : { x: '-100%' }}
+              transition={{
+                duration: prefersReducedMotion ? 0.12 : 0.26,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              className="relative z-10 h-full w-[80%] max-w-[300px] bg-light-surface-container-lowest border-r border-light-outline-variant shadow-xl flex flex-col"
+            >
+              <div className="h-14 md:h-20 px-4 md:px-6 border-b border-light-outline-variant flex items-center justify-between shrink-0">
+                <span className="font-headline text-[17px] md:text-[20px] uppercase font-bold text-light-on-surface">
+                  Football Verse
+                </span>
+                <button
+                  type="button"
+                  aria-label="Close navigation menu"
+                  onClick={() => setMenuOpen(false)}
+                  className="w-10 h-10 inline-flex items-center justify-center rounded text-light-on-surface hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors"
+                >
+                  <X className="w-5 h-5" aria-hidden="true" />
+                </button>
+              </div>
+              <div className="flex-1 overflow-y-auto px-4 md:px-6 py-4 flex flex-col">
+                {MENU_ITEMS.map((item) => (
+                  <Link
+                    key={item.to}
+                    to={item.to}
+                    onClick={() => setMenuOpen(false)}
+                    className={`py-3.5 font-title text-[15px] font-semibold border-b border-light-outline-variant transition-colors ${
+                      isActive(item.to)
+                        ? 'text-light-primary'
+                        : 'text-light-on-surface hover:text-light-primary'
+                    }`}
+                  >
+                    {item.label}
+                  </Link>
+                ))}
+              </div>
+            </motion.nav>
+          </div>
+        )}
+      </AnimatePresence>
     </>
   );
 }

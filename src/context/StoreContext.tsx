@@ -42,31 +42,10 @@ function readStored<T>(key: string, fallback: T): T {
   }
 }
 
-const SPLASH_SESSION_KEY = 'fv_splash_seen_v1';
-
-function readSplashSeenInSession(): boolean {
-  try {
-    return typeof window !== 'undefined' && window.sessionStorage.getItem(SPLASH_SESSION_KEY) === '1';
-  } catch {
-    return false;
-  }
-}
-
-export function markSplashSeenInSession(): void {
-  try {
-    if (typeof window !== 'undefined') {
-      window.sessionStorage.setItem(SPLASH_SESSION_KEY, '1');
-    }
-  } catch {
-    // Ignore sessionStorage errors in restricted browser contexts
-  }
-}
-
 export type SplashStage = 'active' | 'exiting' | 'complete';
 
-const initialSplashAlreadySeen = readSplashSeenInSession();
-let documentSplashStage: SplashStage = initialSplashAlreadySeen ? 'complete' : 'active';
-let documentEntrancePlayed = initialSplashAlreadySeen;
+let documentSplashStage: SplashStage = 'active';
+let documentEntrancePlayed = false;
 
 interface StoreContextValue {
   cart: CartItem[];
@@ -99,6 +78,7 @@ interface StoreContextValue {
     customName?: string,
     customNumber?: string,
   ) => boolean;
+  buyNow: (product: Product, size: JerseySize | null, qty?: number) => boolean;
   updateCartQty: (index: number, delta: number) => void;
   updateCartItemSize: (index: number, newSize: JerseySize) => void;
   removeCartItem: (index: number) => void;
@@ -164,9 +144,6 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   );
 
   const setSplashStage = useCallback((stage: SplashStage) => {
-    if (stage !== 'active') {
-      markSplashSeenInSession();
-    }
     documentSplashStage = stage;
     setSplashStageState(stage);
   }, []);
@@ -308,6 +285,44 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     return true;
   };
 
+  const buyNow = (product: Product, size: JerseySize | null, qty = 1): boolean => {
+    if (!size || !isSizeAvailable(product, size)) {
+      showToast('Please select an available size first');
+      return false;
+    }
+
+    const variantPrice = getVariantPrice(product, size);
+    setSelectedSize(product.id, size);
+
+    setCart((prev) => {
+      const existing = prev.find(
+        (item) =>
+          item.productId === product.id &&
+          item.size === size &&
+          !item.customName &&
+          !item.customNumber,
+      );
+      if (existing) {
+        return prev;
+      }
+      return [
+        ...prev,
+        {
+          productId: product.id,
+          slug: product.slug,
+          name: product.cartName,
+          club: product.club,
+          jerseyVersion: product.jerseyVersion,
+          size,
+          price: variantPrice,
+          qty,
+          img: product.img,
+        },
+      ];
+    });
+    return true;
+  };
+
   const updateCartQty = (index: number, delta: number) => {
     setCart((prev) =>
       prev
@@ -444,6 +459,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     setSelectedSize,
     toggleWishlist,
     addToBag,
+    buyNow,
     updateCartQty,
     updateCartItemSize,
     removeCartItem,

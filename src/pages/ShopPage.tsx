@@ -422,16 +422,9 @@ export function ShopPage() {
           </div>
         </div>
 
-        {/* Search + Sort + Mobile Filter Toolbar */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
-          <div className="flex items-center gap-2 flex-1">
-            <input
-              type="search"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="Filter by club, version, or season..."
-              className="w-full md:max-w-sm px-3.5 py-2.5 bg-light-surface-container-lowest border border-light-outline-variant rounded text-[13px] text-light-on-surface focus:border-light-primary focus:outline-none"
-            />
+        {/* Sort + Active Search Query + Mobile Filter Toolbar */}
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-2 flex-wrap">
             <button
               type="button"
               onClick={() => setMobileFilterOpen(true)}
@@ -440,6 +433,20 @@ export function ShopPage() {
               <SlidersHorizontal className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Filters{activeFilterCount > 0 ? ` (${activeFilterCount})` : ''}</span>
             </button>
+
+            {query.trim() && (
+              <button
+                type="button"
+                onClick={() => {
+                  setQuery('');
+                  if (searchParams.has('q')) setSearchParams({});
+                }}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-light-surface-container-low border border-light-outline-variant hover:border-light-primary rounded font-label text-[12px] font-medium text-light-on-surface"
+              >
+                <span>Search: &ldquo;{query.trim()}&rdquo;</span>
+                <X className="w-3.5 h-3.5" aria-hidden="true" />
+              </button>
+            )}
           </div>
 
           <div className="flex items-center gap-2">
