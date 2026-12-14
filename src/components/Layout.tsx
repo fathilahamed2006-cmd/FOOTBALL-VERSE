@@ -1,5 +1,5 @@
 import { useEffect, type ReactNode } from 'react';
-import { CheckCircle2, Heart, Home, LayoutGrid, Search, User } from 'lucide-react';
+import { CheckCircle2 } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { Link, useLocation } from 'react-router-dom';
 import { useStore } from '../context/StoreContext';
@@ -43,11 +43,6 @@ export function Layout({ children }: { children: ReactNode }) {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [setCartDrawerOpen, setSearchOverlayOpen, setSizeGuideOpen]);
 
-  const navClass = (path: string) =>
-    location.pathname === path
-      ? 'text-light-primary'
-      : 'text-light-on-surface-variant hover:text-light-on-surface';
-
   const surfaceVisible = splashStage !== 'active';
   const animateSurfaceEntrance = !hasPlayedEntrance && !prefersReducedMotion;
 
@@ -61,10 +56,10 @@ export function Layout({ children }: { children: ReactNode }) {
         initial={animateSurfaceEntrance ? { opacity: 0 } : false}
         animate={{ opacity: surfaceVisible ? 1 : 0 }}
         transition={{
-          duration: prefersReducedMotion ? 0.14 : 0.6,
+          duration: prefersReducedMotion ? 0.14 : 0.45,
           ease: [0.22, 1, 0.36, 1],
         }}
-        className="bg-light-surface text-light-on-surface font-body min-h-screen flex flex-col pb-20 md:pb-0"
+        className="bg-light-surface text-light-on-surface font-body min-h-screen flex flex-col"
       >
         <Navbar />
 
@@ -195,46 +190,6 @@ export function Layout({ children }: { children: ReactNode }) {
         </p>
       </footer>
 
-      {/* Fixed Mobile Bottom Navigation */}
-      <nav
-        aria-label="Mobile Bottom Navigation"
-        className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-light-surface-container-lowest border-t border-light-outline-variant h-16 px-2 grid grid-cols-5 items-center"
-      >
-        <Link to="/" className={`flex flex-col items-center justify-center gap-0.5 ${navClass('/')}`}>
-          <Home className="w-5 h-5" aria-hidden="true" />
-          <span className="font-label text-[11px] font-medium">Home</span>
-        </Link>
-        <Link
-          to="/shop"
-          className={`flex flex-col items-center justify-center gap-0.5 ${navClass('/shop')}`}
-        >
-          <LayoutGrid className="w-5 h-5" aria-hidden="true" />
-          <span className="font-label text-[11px] font-medium">Shop</span>
-        </Link>
-        <button
-          type="button"
-          onClick={() => setSearchOverlayOpen(true)}
-          className="flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant hover:text-light-on-surface"
-        >
-          <Search className="w-5 h-5" aria-hidden="true" />
-          <span className="font-label text-[11px] font-medium">Search</span>
-        </button>
-        <Link
-          to="/wishlist"
-          className={`flex flex-col items-center justify-center gap-0.5 ${navClass('/wishlist')}`}
-        >
-          <Heart className="w-5 h-5" aria-hidden="true" />
-          <span className="font-label text-[11px] font-medium">Saved</span>
-        </Link>
-        <Link
-          to="/account"
-          className={`flex flex-col items-center justify-center gap-0.5 ${navClass('/account')}`}
-        >
-          <User className="w-5 h-5" aria-hidden="true" />
-          <span className="font-label text-[11px] font-medium">Account</span>
-        </Link>
-      </nav>
-
       <CartDrawer />
       <SearchOverlay />
       <SizeGuideModal />
@@ -249,7 +204,7 @@ export function Layout({ children }: { children: ReactNode }) {
             transition={{ duration: prefersReducedMotion ? 0 : 0.16 }}
             role="status"
             aria-live="polite"
-            className="fixed bottom-20 md:bottom-6 left-4 right-4 md:left-auto md:right-6 z-50 bg-light-inverse-surface text-light-inverse-on-surface px-4 md:px-6 py-3 rounded flex items-center justify-between md:gap-4 border border-light-outline-variant shadow-sm"
+            className="fixed bottom-4 md:bottom-6 left-4 right-4 md:left-auto md:right-6 z-50 bg-light-inverse-surface text-light-inverse-on-surface px-4 md:px-6 py-3 rounded flex items-center justify-between md:gap-4 border border-light-outline-variant shadow-sm"
           >
             <span className="font-label text-[12px] font-semibold">{toastMsg}</span>
             <CheckCircle2 className="w-4 h-4 shrink-0" aria-hidden="true" />
