@@ -18,10 +18,8 @@ export const HERO_SLIDES: HeroSlide[] = [
       "The passion, the determination and the legacy. Discover the jerseys inspired by football's greatest competitors.",
     ctaLabel: 'EXPLORE COLLECTION',
     ctaHref: '/shop',
-    desktopImg:
-      'https://lh3.googleusercontent.com/aida/ALJJyrBQ2hGlNvM2sAXFH0APANbAIhHRwiPQFL9glUKBbrpLriCOfAaFp_S5XnHL3cz-WFT_Vomu5JWFcNOvnuOmL_nYN-3H8DHl2y74BmDJblTxOZapwgi9MfolrOnAyD3DiW_Vk1Uu9uQTVJdWBAGbxPzsizoUY4NbwKIPbBtSGKfHa9d_A1ikNgDrmkavBS7cKXEnMVSHgICWc4SpglWa8hBIAOLrTbvqMCPpmfwWIt6C8y2r115uBO9TA386C72O',
-    mobileImg:
-      'https://lh3.googleusercontent.com/aida/ALJJyrAmbEhEojWBsXe-fL-sQz5SvLpLfU8gpyQIOFWvfOFo9yEaWkZdSWa5bSihu9w9hl3QffV3KczmWrl8XsMd_YocWRK2pfwKk3-kiKSSBKVfQ4Hk6pnkU-k6X1x6FQWze6nidjOpYQuqGvCu2lA1N74w_jdT8W-Mgy7mWbaO6fYiIAY447Jhuy00foa-MC7zwk2kNzXPwzmi1xag2Kx4Y-GD3dOcJ3uUZ-qxaNk-_nqMdsNo2IijrVvNwb3nucDk',
+    desktopImg: '/Images/campaigns/Ronaldo.jpg',
+    mobileImg: '/Images/campaigns/Ronaldo.jpg',
     desktopObjectPosition: '50% 14%',
     mobileObjectPosition: '50% 10%',
     alt: 'Cristiano Ronaldo standing in stadium floodlights wearing a white and gold football jersey',
@@ -35,10 +33,8 @@ export const HERO_SLIDES: HeroSlide[] = [
       'Celebrate the extraordinary legacy of a football icon. Discover the collection inspired by greatness.',
     ctaLabel: 'DISCOVER COLLECTION',
     ctaHref: '/collections/national-teams',
-    desktopImg:
-      'https://lh3.googleusercontent.com/aida/ALJJyrCZZnmxBfUUwmYuc6EgWt-40ItK2LVRe5YcWVNByynSgskaUgyyK7dfKNlNaD6U44GYWM0LA2Wx9ExM0ZPiOApZDCiPD-XY-EB_m7BP3iJUItvceqhbX2u-O2MV438No-mdsiOEY5FKAzNn-yToF0Ww6ax4rQM0_GGxgjcsPzck90lA0C_aNK9IdPuwVLnqN_pa-oJhhkdc-heofRsW_JcVHPBNaLSM-QOikwtVTgLIyieafazdDpKS0XgSPmQ',
-    mobileImg:
-      'https://lh3.googleusercontent.com/aida/ALJJyrDpuqWi4_gJ2GXIu31qoX9hphzVRwF3EKytHLzebshOfkpnPXxVdy3VphHhWC_JCYA4Ml4xJ0xA-30P3J52NgBkawAqngZhnAD1csTbeBx5WnQPxi7hsfs8evF33yL1kW6DMSzE2JV1nmKvC9ffk4WnXMJn7fp59gDIoqxU1TGLbiNdovOnoFoEkovWy0oNjTMkoUJ2ekmKHJINAS0tPcprYIVBebQsWqwyn5_JvFU7949uzOHarltJQT7x',
+    desktopImg: '/Images/campaigns/Messi.jpg',
+    mobileImg: '/Images/campaigns/Messi.jpg',
     desktopObjectPosition: '50% 14%',
     mobileObjectPosition: '50% 10%',
     alt: 'Lionel Messi in atmospheric stadium lighting wearing a sky blue and white striped football jersey',
@@ -52,10 +48,8 @@ export const HERO_SLIDES: HeroSlide[] = [
       'Creativity, passion and individuality. Explore football jerseys inspired by the beautiful game.',
     ctaLabel: 'SHOP COLLECTION',
     ctaHref: '/collections/national-teams',
-    desktopImg:
-      'https://lh3.googleusercontent.com/aida/ALJJyrBbtqE_choABMWPY-tmwKcviqeaj1RUSQArRSW-R8tZsIEtfq51bo62rlpKlOzAH6x8mnECdE4R_rtdb5U3c94qlCLoFhJLby7weUTIqAf9BGjR8vEsnSRB-ETSwlMmQaNrcQH91-4LxObcAXDDnLKhbnPTN9bGQaSE1bHhRRcvIuBmoTnF4w3VOj0ueF1RN9r8gEV0qlRSxdiQw6RV0Z7ZnNK5WcZY4hivzUZBPwb-gFSAV3fy3Qrm4vt6mQo',
-    mobileImg:
-      'https://lh3.googleusercontent.com/aida/ALJJyrAJ8BrDTyJUL9L0ROPBoIpyuB5opYAAOvvLpMcgsyLut3z-pw45-FV8dftbS0lCcFSMH9jNLj3xVCP34xrvYYeMCziOJ8iOFqNekmz1rEjxqZfF7ulXPUq7huQOSIyyn4qMCZfUpxbs6JTUC-zzG1yCaCBxLPV3N32kt1QXQtQ-0yyaAsXN9UpBGaFeOvBYC0Rtrnh7Xo6z3khnGg8WiytSj2SsEZFMak9XhY2fALoUTh8rCdVQg3eVvMJHJQ',
+    desktopImg: '/Images/campaigns/Neymer.jpg',
+    mobileImg: '/Images/campaigns/Neymer.jpg',
     desktopObjectPosition: '50% 14%',
     mobileObjectPosition: '50% 12%',
     alt: 'Neymar Jr. under evening stadium lights wearing a yellow and green Brazil-inspired football jersey',
@@ -84,36 +78,23 @@ export const ALL_CLUBS: ClubItem[] = [
 ];
 
 export const EDITORIAL_BANNERS = {
-  national:
-    'https://lh3.googleusercontent.com/aida/ALJJyrCfkLXkift0p00J8yRc1NFJKA4b6cZlNvCFvcTeZPWBx0MX7rL8fVWGLeTQxFTG4SffD2e4MI_ffKaLmD-NfMzxgceyKCxRZkJjCjHJpbEQa7hjV9hCgbSNucGvBts9H-fOkC-cZ3mIMuE6nXmjSCHx2Yp3XXKvM0bGo67k36zlcpcYPtRfxH6sffFQZIaq-7poUJYSy6cykXQNUSqrCeVb1r9erOL2c8xg9itZwyxEku27OSVN7LzjBFdggfQd1c6a0_8',
-  retro:
-    'https://lh3.googleusercontent.com/aida/ALJJyrCfy2by_UADUtTWX4k0TKkJJmTvUQF_SbupwvfaK7f4MpiEtyuVfcyZFAng6v8mNwuWzssbT-16QMVm2hbAKmqxhE4EuTg8ZwzsWNuotpe18l9oGtjgnRDNHX6RArHvizu04SHK-QtyJx84f3iDU5kPThuRLq0PmzLrc9TQU6YID5qtq_asVMNawRlv4JMjQztK5lpyInr4koxGFohf5cod8_dlT0MqLC0cQ24QS7y5dmnsxxa5cfsn-GNvXH6xRkg',
+  national: '/Images/banners/National Teams Collection.webp',
+  retro: '/Images/banners/Retro Collection.jpg',
 };
 
 const IMG = {
-  realMadridHome:
-    'https://lh3.googleusercontent.com/aida/ALJJyrDHZfpgjWw9_RV4szwxsRxtVjLo0PkL_vdADxj0cI68IjE3yNc6ezDLyqaxBFD_TWCgRN46d-8wJGP_PRW9_p9mw2lk0OKMRJSsaWhD9WuUUWYNaopUJy8NozXbJWl4V4ldnJGUHGpS69QP4fPg6SRc6gSdvEr8oydXNYy3W06Pmrll30Ram3fbVua3rLtTHGabBhwukzxcwDbdUDcO9x7h4Iikbfy8PKJ_3Qml5feqQb3sjryQDALGdSb4RVSKH9y-TQ',
+  realMadridHome: '/Images/products/real-madrid-home.jpg.webp',
   realMadridAway: '/src/assets/images/jersey_real_madrid_away_1797144681513.jpg',
-  barcelonaHome:
-    'https://lh3.googleusercontent.com/aida/ALJJyrDKWJsrmtLEoVw3MmglbQaWPAq8mvFBMv7iua2puccBV_GCetUm9XyHmMmZ-CUtScIewrOn4JsYkW_ytMkxw6aF5IKd7hkPKtpEXqhI7cg_yYqm0ymy8AgfUBD7n09UrIGFFxwA44ft0bsGxF-pJp4XYkixYpiE-F2NUnjdlWZEuGcjaoG3Q0MVAs6ERkm0Sd7uKs8Eb6soBfK93GDlwEcl25E-m8xOkYxzqWWadPvZy_NAV1H6F3S19fmaa97Ppg0',
-  arsenalHome:
-    'https://lh3.googleusercontent.com/aida/ALJJyrCeYK2bqFejoi__2-l_CnUtVSYPsDntdcBPwLjUQGOQVNQlUNjPJbRclFPWpYQ2se7HCyTAOLQg3egRUnkQD9OPoCkCrrwzK5fo1F-5g5JQVpnCJ9a-1uxjEbS2p3eRuoZRgDdEmobW5SVsT7LfKDQyhUdk-e1amTULWViJYiWSC-8lPbDBYqK_CjofwUyjiNZ4Pbm8K_qKbXEELTd_44K0l7eq1rSb-LiOnIl6NckIDBA9KYenqDHUgvQxznY',
-  liverpoolAway:
-    'https://lh3.googleusercontent.com/aida/ALJJyrB-QGHeniSItzqZbPvfVk_i_CN1SDnxgUs7Zbsk7-cG1urXuahAqz0-ZX4YFkUdL8lmdH6a7Eetvr0cNhHi98YXQ3MpMxbJBmv4BxYfoF-mGMExVF8jnb_n__DZ3Dlsi8JPZyZnokSKW7G4HVwX3VUaS6i3oyTDJMK1trfpD7GjlpU67kz4_UWhUHCPD1soZGZJQNMQ8w7Z4j2h1LQhaEC2ksJBJnpou3S6btoRceiHreoKiaKcpjyb3lDoGnc5LOs',
-  argentinaHome:
-    'https://lh3.googleusercontent.com/aida/ALJJyrDCOcuRzSyApV8QMLQZ8YTjfgUqbYdIePx86MoknIQKJL6ISFzXeZ97b6jHY5h5kDnSH2L_c4bhUFCgA_yQo_yxduRtILvktSinEeGEP5GIxhcBQlj6G0yKfrPlhsg_q2a8M9RONJ_lZ0STqjPVG7gWRzzeCo27Z2ZC0U6X2aeDQNzJfHf8r2x_-IAr8cQq2zUUSqdTWqViYq9RAba2NDiu77Zl-dz8rWDCoWA4fuAizCqxvLD_3wrmNwHeO5-y8Q',
-  franceAway:
-    'https://lh3.googleusercontent.com/aida/ALJJyrBvF6fkFb4BZgtE7e5Bs7xdWpcyVrHDPGGPHg9NolGTVWGqoz12wx1_SsGYN-WYZgtq1zLV6YfieZmZaKWYzq6Zjq_A3Q1DUKqHYzVvhkx3qoGuCti8WmJ5GhJQbqnmA5pyuZ1uEYQJ1kXbWpLRRrdfVJj46eQlBrYPF8wY4ZCaWf8VbjBhp7DH_7h4Rct337odJNiktglQOpUSQ-QenUUBjyUJMocO-UQ5LHJa7uT6IcxRQvaw3ynCwiYGo1E',
-  brazilHome:
-    'https://lh3.googleusercontent.com/aida/ALJJyrCr87f_mNps4240JF98aLK9HndYl37FjqP8IthKX0G667CTIWezAhi0-KbnXk9kRknHW6KDVlAIAjiRRhEB3nlY1mg7A25L8pluxbAGeF4vXN9SfuSqRQag0kCJWUjXSubyhZ2uuG7A3yEeFgJ3OkCpgs-QjGGAGIZDepzd8Lxb156nO5kJRezOl6f8QLqtpkQZC-BdH4QXuUKnDe5Z4HyErZwHvL2Tj03L3VvYJ_rfenG7XRB_Ulf92pnBYr8',
-  manUtdHome:
-    'https://lh3.googleusercontent.com/aida/ALJJyrAPey3Sli8aj3sbQqxb1sZdyoL4RNJjrzh31VNAUIdxLylu4Pv0Mrdg6xwT34JNfIdDhbVgJEAg4NTz_6K8gfMAwRhA97bpYDdHvYkcspwZnz8G9G2MxRHtdWsV469y6Fjj_T-e0KCtr_J5V90n0luLoh8hkwenCuEDdW1LZuPYbpFSZl8Yb42A-2oRlqOPENPiqVyJ3ivh-RCpM3iH5lycLXxQd-i0fJUPkX4vLFQpIwmyAf6GabubMZEu3GTc',
-  psgThird:
-    'https://lh3.googleusercontent.com/aida/ALJJyrCg09Ym3Lq2JNEdQcBsXS5wnqoPVdSwSAjUNarrotETdL2Z5bwyxckCJYkK_K_BctJliUcc0lWchi69d1YFo-uOIG1lAR6TVYkk5R3EEqAtBY2_bVfnn4WjBLez5oqQSiaVRDJjyhVLs2Nkc_xOTctNhG3XwDicVVKNmtTTMXG4MTc8vzLDs_TouEAifljFzi6lf5Hjdzj3xu7CSoGszb0xBG2r173pNC6_ri5eg0_Kai_HenCWzJ_USNFa',
-  retro1998:
-    'https://lh3.googleusercontent.com/aida/ALJJyrDjaH9fe7p4u8FKWXDJmUmI5bnOjr6q3_gAqLQo-RyCvvjsNRt2G6Lw27CbT7FDuzYa-z1nErgKTZPeG3i96BgdBzCxs9X1aGWFrsgZxR_pCurAsMQL3e0WtyohOR-ba4TLjL-J9G8WIT1_8OENKJ1Twuyby_-bTc7KL0QPy9FwgVcw-stxjzxXG8v7KxrJpbl75SJHe3lLAmcfkZQTxRbM18USgkxhuMBB1OsaATEVOdYlxYTbdXgQrdZqyA',
-  limitedBlackout:
-    'https://lh3.googleusercontent.com/aida/ALJJyrDMmAzt8yHbv1VEXKVq-LqbBKOpj_deQ5cnq24bRifcclDhhuzOoeFG3NLwMV6O5UOhwHmEzY6xmNz95hmuwjnGfb7nQF8WhIfWIZdRSEMwc4DFBtCGKmzsCueFeWHcuYuzpb5ctb3UzdLno69BbAQhIjDp2tPwxlQShx7fkQ9ViCEUfu_V3uL6OCvNKeI25PzHbvOQhQWUA41gg8KiQzYeFfIM2RTW3jEp1v82lmSg2fCno8WW1NWTenaFnWIkmiHE',
+  barcelonaHome: '/Images/products/barcelona-home.jpg.jpg',
+  arsenalHome: '/Images/products/arsenal-home.jpg.avif',
+  liverpoolAway: '/Images/products/liverpool-away.jpg.avif',
+  argentinaHome: '/Images/products/argentina-home.jpg.jpg',
+  franceAway: '/Images/products/france-away.jpg.jpg',
+  brazilHome: '/Images/products/brazil-home.jpg.jpg',
+  manUtdHome: '/Images/products/man-utd-home.jpg.avif',
+  psgThird: '/Images/products/psg-third.jpg.avif',
+  retro1998: '/Images/products/retro-1998.jpg.avif',
+  limitedBlackout: '/Images/products/blackout-limited.jpg.jpg',
   manCityHome: '/src/assets/images/jersey_man_city_home_1797144680994.jpg',
   chelseaHome: '/src/assets/images/jersey_chelsea_home_1797144680568.jpg',
   bayernHome: '/src/assets/images/jersey_bayern_home_1797144680836.jpg',
